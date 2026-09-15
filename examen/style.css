@@ -21,6 +21,16 @@ body
             color: #FF6763;
         }
     }
+    a
+    {
+        text-decoration: none;
+        color:black;
+        font-weight: bold;
+    }
+    img
+    {
+        border-radius: 10px;
+    }
 
     background-color: white;
     
@@ -39,16 +49,32 @@ body
         {
             display: flex;
             flex-direction: row;
+            div *
+            {
+                margin: 0px;
+            }
+            #patitas
+            {
+                font-weight: bold;
+                color: black;
+                font-size: 25px;
+            }
         }
         ul
         {
             display: flex;
             flex-direction: row;
             gap: 50px;
+
             #appointment
             {
                 background-color: #FF6763;
-                padding: 20px;
+                color: white;
+                font-weight: bold;
+                font-size: 20px;
+                border-radius: 30px;
+                padding: 10px;
+                text-decoration: none;
             }
         }
     }
@@ -106,6 +132,11 @@ body
             display: flex;
             flex-direction: row;
             justify-content: space-evenly;
+            li
+            {
+                background-color: #FF6763;
+                padding: 30px;
+            }
         }
     }
 

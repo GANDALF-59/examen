@@ -1,0 +1,106 @@
+body
+{
+    font-family: "Baloo 2", sans-serif;
+
+    ul
+    {
+        list-style: none;
+    }
+
+    background-color: white;
+    
+    #main-nav
+    {
+        display: flex;
+        flex-direction: row;
+        gap: 800px;
+        #logo
+        {
+            display: flex;
+            flex-direction: row;
+        }
+        ul
+        {
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            #appointment
+            {
+                padding-right: 100px;
+            }
+        }
+    }
+    #main-image-menu   
+    {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        img
+        {
+            height: 300px;
+            width: 500px;
+        }
+        h1
+        {
+            font-size: 60px;
+        }
+        h2
+        {
+            color: #FF6763;
+            font-size: 60px;
+        }
+    }
+
+    #specifications
+    {
+        background-color: #FFF6E2;
+        ul
+        {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            li
+            {
+                display: flex;
+                flex-direction: row;
+            }
+        }
+        #specs-image
+        {
+            height: 100px;
+            width:150px;
+        }
+    }
+
+    #services
+    {
+        #titles
+        {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        ul
+        {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+    }
+
+    #our-moments
+    {
+        #titles
+        {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        ul
+        {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        } 
+    }
+}

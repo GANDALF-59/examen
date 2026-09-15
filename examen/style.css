@@ -6,6 +6,21 @@ body
     {
         list-style: none;
     }
+    .titles
+    {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        *
+        {
+            margin: -5px;
+        }
+       
+        h3
+        {
+            color: #FF6763;
+        }
+    }
 
     background-color: white;
     
@@ -14,6 +29,12 @@ body
         display: flex;
         flex-direction: row;
         gap: 800px;
+        margin: 20px;
+        img
+        {
+            width: 80px;
+            height: 80px;
+        }
         #logo
         {
             display: flex;
@@ -26,7 +47,8 @@ body
             gap: 50px;
             #appointment
             {
-                padding-right: 100px;
+                background-color: #FF6763;
+                padding: 20px;
             }
         }
     }
@@ -35,6 +57,9 @@ body
         display: flex;
         flex-direction: row;
         justify-content: center;
+        gap: 50px;
+        background-color: #FFF6E2;
+
         img
         {
             height: 300px;
@@ -43,11 +68,13 @@ body
         h1
         {
             font-size: 60px;
+            margin-bottom: 0px;
         }
         h2
         {
             color: #FF6763;
             font-size: 60px;
+            margin-top: 0px;
         }
     }
 
@@ -74,12 +101,6 @@ body
 
     #services
     {
-        #titles
-        {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
         ul
         {
             display: flex;

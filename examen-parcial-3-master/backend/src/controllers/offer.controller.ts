@@ -1,34 +1,76 @@
-import  type { Request, Response } from "express";
+import { Request, Response } from "express"
 import { Offer } from "../models/index.ts";
 
-export class OfferController {
-  public async getOffers(req:Request, res: Response) {
-    try {
-      const limit = Number(req.query.limit ?? 10);
-      const page = Number(req.query.page ?? 1);
+interface OfferControllerDependencies {
+    generateCode: () => string
+}
 
-      const offset = (page - 1) * limit;
-      const offers = await Offer.findAll({ limit, offset });
-      const count = await Offer.count();
+export const createOfferController = ({
+    generateCode
+}: OfferControllerDependencies) => {
 
-      res.status(200).json({
-        data: offers,
-        page,
-        limit,
-        count
-      });
-    } catch (error) {
-      res.status(500).json({ message: "internal server error" });
+    const createOffer = async (req: Request, res: Response) => {
+        try {
+            const { name, discountPercentage } = req.body
+
+            if (
+                typeof name !== "string" ||
+                name.trim().length < 1 ||
+                name.trim().length > 255 ||
+                !Number.isInteger(discountPercentage) ||
+                discountPercentage < 1 ||
+                discountPercentage > 100
+            ) {
+                return res.status(400).json({
+                    message: "Invalid offer data"
+                })
+            }
+
+            const offer = await Offer.create({
+                name: name.trim(),
+                code: generateCode(),
+                discountPercentage,
+                isUsed: false
+            })
+
+            return res.status(201).json(offer)
+        } catch (er) {
+            console.log("internal server error" + er)
+
+            return res.status(500).json({
+                message: "Internal server error"
+            })
+        }
     }
-  }
 
-  public async createOffer(req: Request, res: Response) {
-    try {
-      const offer = await Offer.create(req.body);
-      offer.isUsed = false;
-      await offer.save();
-      res.status(201).json({ message: "offer created", offer });
-    } catch (error) {
-      res.status(500).json({ message: "internal server error" });
+    const getOffers = async (_req: Request, res: Response) => {
+        try {
+            const offers = await Offer.findAll({
+                where: {
+                    isUsed: false
+                },
+                order: [["id", "ASC"]],
+                attributes: [
+                    "id",
+                    "name",
+                    "code",
+                    "discountPercentage",
+                    "isUsed"
+                ]
+            })
+
+            return res.status(200).json(offers)
+        } catch (er) {
+            console.log("internal server error" + er)
+
+            return res.status(500).json({
+                message: "Internal server error"
+            })
+        }
     }
-  }
+
+    return {
+        createOffer,
+        getOffers
+    }
+}

@@ -1,18 +1,14 @@
-import { Router } from "express";
-import { OfferController } from "../controllers/offer.controller.ts";
-import { paginationValidator } from "../validators/pagination.ts";
-import { createProductValidator, productIdValidator, updateProductValidator } from "../validators/product.ts";
-import { validate } from "../middlewares/validateData.ts";
+import { Router } from "express"
+import { createOfferController } from "../controllers/offer.controller.ts"
+import { generateSixDigitCode } from "../utils/generateCode.util.ts"
 
+const router = Router()
 
-export class ProductRoutes {
-    static get router(): Router {
-        const router = Router();
-        const offerController = new OfferController();
+const offerController = createOfferController({
+    generateSixDigitCode
+})
 
-        router.get('/', paginationValidator, validate, offerController.getOffers);
-        router.post('/', createProductValidator, validate, offerController.createOffer);
-        return router;
-    }
-}
+router.post("/offers", offerController.createOffer)
+router.get("/offers", offerController.getOffers)
 
+export default router
